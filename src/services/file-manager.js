@@ -12,5 +12,9 @@ export class FileManager {
   printGreeting = () => {
     process.stdout.write(`Welcome to the File Manager, ${this.userName}!\n`)
   }
+
+  printBye = () => {
+    process.stdout.write(`Thank you for using File Manager, ${this.userName}, goodbye!\n`)
+  }
 }
 

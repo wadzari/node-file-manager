@@ -12,3 +12,8 @@ const fm = new FileManager();
 rl.on('line', (line) => {
   fm.printGreeting()
 })
+
+rl.on('SIGINT', () => {
+  fm.printBye()
+  rl.close()
+});
