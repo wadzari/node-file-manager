@@ -1,0 +1,16 @@
+import process from 'node:process';
+import { parseArgs } from 'node:util';
+import { ARGS_OPTIONS, DEFAULT_USER_NAME } from './consts.js'
+
+const { values: args } = parseArgs({ options: ARGS_OPTIONS });
+
+export class FileManager {
+  constructor() {
+    this.userName = args.username || DEFAULT_USER_NAME;
+  }
+
+  printGreeting = () => {
+    process.stdout.write(`Welcome to the File Manager, ${this.userName}!\n`)
+  }
+}
+
