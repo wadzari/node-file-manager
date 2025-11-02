@@ -16,7 +16,8 @@ export class FileManager {
     this.currentDir = env.HOME;
     this.userName = args.username || DEFAULT_USER_NAME;
     this.handlers = {
-      cat: this.read
+      cat: this.read,
+      add: this.create,
     }
     this.printGreeting()
   }
@@ -60,9 +61,12 @@ export class FileManager {
       stdout.write(ERROR_MESSAGES.INVALID_INPUT + '\n')
       return
     }
+
     await handler(...args)
   }
 
   read = async (fileName) => FilesService.cat(this.currentDir, fileName)
+
+  create = async (fileName) => FilesService.create(this.currentDir, fileName)
 }
 
