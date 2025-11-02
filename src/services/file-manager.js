@@ -7,6 +7,7 @@ const { values: args } = parseArgs({ options: ARGS_OPTIONS });
 export class FileManager {
   constructor() {
     this.userName = args.username || DEFAULT_USER_NAME;
+    this.printGreeting()
   }
 
   printGreeting = () => {

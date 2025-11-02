@@ -10,7 +10,6 @@ import { FileManager } from "./services/file-manager.js";
 const fm = new FileManager();
 
 rl.on('line', (line) => {
-  fm.printGreeting()
 })
 
 rl.on('SIGINT', () => {
