@@ -6,3 +6,5 @@ export const ARGS_OPTIONS = {
 };
 
 export const DEFAULT_USER_NAME = 'Anonimus';
+
+export const EXIT_COMMAND = '.exit';
