@@ -27,4 +27,23 @@ export class FilesService {
     }
   }
 
+  static async rename(currentDir, pathToFile, newFileName) {
+    const TARGET_FILE = path.resolve(currentDir, pathToFile);
+    const NEW_FILE = path.resolve(currentDir, newFileName);
+
+    try {
+      await access(NEW_FILE, constants.R_OK)
+      process.stdout.write(ERROR_MESSAGES.OPERATION_FAILED + '\n');
+    } catch (error) {
+      if (error.code === 'ENOENT') {
+        try {
+          await rename(TARGET_FILE, NEW_FILE)
+        } catch (error) {
+          process.stdout.write(ERROR_MESSAGES.OPERATION_FAILED + '\n');
+        }
+      } else {
+        process.stdout.write(ERROR_MESSAGES.OPERATION_FAILED + '\n');
+      }
+    }
+  }
 }

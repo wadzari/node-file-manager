@@ -18,6 +18,7 @@ export class FileManager {
     this.handlers = {
       cat: this.read,
       add: this.create,
+      rn: this.rename
     }
     this.printGreeting()
   }
@@ -68,5 +69,7 @@ export class FileManager {
   read = async (fileName) => FilesService.cat(this.currentDir, fileName)
 
   create = async (fileName) => FilesService.create(this.currentDir, fileName)
+
+  rename = async (pathToFile, newFileName) => FilesService.rename(this.currentDir, pathToFile, newFileName)
 }
 
